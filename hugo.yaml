@@ -1,0 +1,11 @@
+baseURL: https://vanitynie.github.io/blog/
+title: Ming的世界
+defaultContentLanguage: zh-cn
+hasCJKLanguage: true
+theme: PaperMod
+
+params:
+  description: &bio 我是一名图形引擎开发者，关注实时渲染、GPU 架构和图形 API。
+  homeInfoParams:
+    Title: Ming
+    Content: *bio

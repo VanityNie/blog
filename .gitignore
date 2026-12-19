@@ -1,10 +1,7 @@
-node_modules/
-dist/
-.astro/
+public/
+resources/_gen/
+.hugo_build.lock
 .work/
-.cache/
 .DS_Store
-playwright-report/
-test-results/
 .env
 .env.*
