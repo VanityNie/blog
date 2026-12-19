@@ -3,7 +3,6 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [package.json]
 permissions:
   contents: read
 jobs:
@@ -15,11 +14,6 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 24
-          package-manager-cache: false
-      - run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
       - run: git bundle create blog.bundle refs/heads/main
       - uses: actions/upload-artifact@v7
         with:
