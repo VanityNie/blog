@@ -1,0 +1,49 @@
+---
+import Page from '../layouts/Page.astro'
+import Entries from '../components/Entries.astro'
+import Icon from '../components/Icon.astro'
+import Wave from '../components/Wave.astro'
+import { articles, github, root } from '../lib/journal'
+const posts = await articles()
+---
+<Page>
+  <section class="hero">
+    <div class="intro">
+      <p class="eyebrow">GRAPHICS JOURNAL</p>
+      <h1>Ming 的图形笔记<span>.</span></h1>
+      <p class="lead">我是一名图形引擎开发者，关注实时渲染、GPU 架构和图形 API。这里记录我遇到的工程问题，以及可以亲手验证的实验。</p>
+      <div class="links">
+        <a class="inline-link" href={github}><Icon name="github" size={19}/>GitHub<Icon name="external" size={14}/></a>
+        <a class="inline-link" href={root + 'rss.xml'}><Icon name="rss" size={18}/>RSS 订阅</a>
+      </div>
+    </div>
+    <Wave/>
+  </section>
+  <section>
+    <div class="section-title">
+      <h2>最新文章</h2>
+      <a class="inline-link" href={root + 'archives/'}>全部文章<Icon name="arrow" size={17}/></a>
+    </div>
+    <Entries posts={posts.slice(0, 6)}/>
+  </section>
+</Page>
+<style>
+  .hero { display: grid; grid-template-columns: 47% 52%; gap: 1%; align-items: center; padding: 56px 0 68px; }
+  h1 { font-size: clamp(2rem,4.3vw,3.65rem); line-height: 1.24; margin: 22px 0; letter-spacing: -.05em; }
+  h1 span { color: var(--accent); }
+  .lead { max-width: 27em; font-size: clamp(1rem,1.35vw,1.115rem); line-height: 1.93; color: var(--secondary); text-wrap: pretty; }
+  .links { margin-top: 30px; gap: 30px; }
+  .section-title { display: flex; align-items: center; justify-content: space-between; margin-bottom: 21px; }
+  .section-title a { color: var(--accent); font-size: .88rem; }
+  @media(max-width: 920px) and (min-width: 761px) {
+    .hero { padding-block: 44px 60px; }
+    h1 { font-size: 3.9vw; }
+  }
+  @media(max-width: 760px) {
+    .hero { grid-template-columns: 100%; gap: 20px; padding: 48px 0 42px; }
+    h1 { font-size: clamp(1.85rem,9vw,3rem); margin: 15px 0; }
+    .lead { max-width: 36em; font-size: .985rem; }
+    .links { margin-top: 20px; }
+    .hero :global(.wave) { width: min(100%, 435px); margin: auto; }
+  }
+</style>

@@ -1,0 +1,45 @@
+---
+import { day, duration, url, type Post } from '../lib/journal'
+import Thumb from './Thumb.astro'
+interface Props { posts: Post[] }
+const { posts } = Astro.props
+---
+<ul class="entries">
+  {posts.map(post => (
+    <li data-entry data-tags={JSON.stringify(post.data.tags)}>
+      <a href={url(post.id)}>
+        <div>
+          <div class="meta">
+            <time datetime={day(post.data.date)}>{day(post.data.date).replaceAll('-', '.')}</time>
+            <span>{duration(post)} 分钟</span>
+            <span class="tags">{post.data.tags.join('  /  ')}</span>
+          </div>
+          <h3>{post.data.title}</h3>
+          <p>{post.data.description}</p>
+        </div>
+        <Thumb id={post.id}/>
+      </a>
+    </li>
+  ))}
+</ul>
+<style>
+  .entries { padding: 0; list-style: none; }
+  li { border-top: 1px solid var(--line); }
+  a { display: grid; grid-template-columns: minmax(0,1fr) 18.5%; align-items: center; gap: 7%; padding: 33px 0; }
+  h3 { font-size: clamp(1.2rem,2vw,1.6rem); letter-spacing: -.025em; margin: 12px 0 9px; overflow-wrap: anywhere; }
+  p { max-width: 45em; color: var(--secondary); font-size: 1rem; line-height: 1.8; }
+  .meta { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; color: var(--muted); font-size: .82rem; }
+  time { font: .79rem var(--mono); }
+  .meta span::before { content: '·'; color: var(--muted); margin-right: 12px; }
+  .tags { color: var(--accent); font-weight: 550; white-space: pre-wrap; }
+  @media (max-width: 760px) {
+    a { padding-block: 26px; gap: 5%; grid-template-columns: minmax(0,1fr) 23%; }
+    p { font-size: .93rem; }
+  }
+  @media (max-width: 600px) {
+    a { display: block; position: relative; }
+    a :global(.thumb) { display: none; }
+    .meta { font-size: .76rem; gap: 8px; }
+    .meta span::before { margin-right: 8px; }
+  }
+</style>

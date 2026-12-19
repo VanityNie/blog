@@ -1,0 +1,154 @@
+---
+import { OBJECT_COUNT, RECORD_BYTES, STRIDE_BYTES, planUploads } from '../lib/merge.mjs';
+
+const selected = [0, 1, 3, 9, 10, 11];
+const callNs = 200;
+const byteNs = 0.5;
+const initial = planUploads(selected, callNs, byteNs);
+---
+
+<form class="upload-lab" aria-labelledby="upload-lab-title" autocomplete="off">
+  <h2 class="lab-title" id="upload-lab-title">上传区间实验</h2>
+  <p class="lab-note">每个对象占用 {RECORD_BYTES} B，相邻起始地址相距 {STRIDE_BYTES} B。试着把 C 调到 160 ns，观察对象 3 所在的区间。</p>
+  <fieldset class="lab-inputs" disabled>
+    <legend class="lab-legend">选择本帧需要更新的对象</legend>
+    <div class="lab-objects">
+      {Array.from({ length: OBJECT_COUNT }, (_, index) => (
+        <label class="lab-object">
+          <input class="lab-check" type="checkbox" name="object" value={index} checked={selected.includes(index)} />
+          <span class="lab-id">{index}</span>
+        </label>
+      ))}
+    </div>
+    <div class="lab-params">
+      <label class="lab-param">
+        <span>调用开销 C</span>
+        <span class="lab-value" data-call>{callNs} ns</span>
+        <input class="lab-slider" type="range" name="callNs" min="0" max="800" step="10" value={callNs} />
+      </label>
+      <label class="lab-param">
+        <span>每字节耗时 b</span>
+        <span class="lab-value" data-byte>{byteNs} ns/B</span>
+        <input class="lab-slider" type="range" name="byteNs" min="0.125" max="2" step="0.125" value={byteNs} />
+      </label>
+    </div>
+    <div class="lab-controls">
+      <span>合并阈值 <span class="lab-value" data-threshold>{callNs / byteNs} B</span></span>
+      <button class="lab-reset" type="button">重置参数与选择</button>
+    </div>
+  </fieldset>
+  <noscript>启用 JavaScript 即可调整参数。</noscript>
+  <div class="lab-results" aria-live="polite" aria-atomic="true">
+    <dl class="lab-metrics">
+      <div><dt>调用次数</dt><dd data-count>{initial.ranges.length}</dd></div>
+      <div><dt>上传字节数</dt><dd data-bytes>{initial.bytes.toLocaleString('en-US')} B</dd></div>
+      <div><dt>预计 CPU 耗时</dt><dd data-time>{initial.estimatedNs.toLocaleString('en-US')} ns</dd></div>
+    </dl>
+    <p class="lab-ranges">上传区间（B）<span data-ranges>{initial.ranges.map(({ start, end }) => `[${start}, ${end})`).join(' · ')}</span></p>
+  </div>
+</form>
+
+<script>
+  import { planUploads } from '../lib/merge.mjs';
+
+  for (const form of document.querySelectorAll<HTMLFormElement>('.upload-lab')) {
+    const objects = Array.from(form.querySelectorAll<HTMLInputElement>('input[name="object"]'));
+    const callInput = form.querySelector<HTMLInputElement>('[name="callNs"]')!;
+    const byteInput = form.querySelector<HTMLInputElement>('[name="byteNs"]')!;
+    const numbers = new Intl.NumberFormat('en-US', { maximumFractionDigits: 3 });
+
+    const update = () => {
+      const indices = objects.filter(input => input.checked).map(input => Number(input.value));
+      const callNs = callInput.valueAsNumber;
+      const byteNs = byteInput.valueAsNumber;
+      const { ranges, bytes, estimatedNs } = planUploads(indices, callNs, byteNs);
+      form.querySelector('[data-call]')!.textContent = `${callNs} ns`;
+      form.querySelector('[data-byte]')!.textContent = `${byteNs} ns/B`;
+      form.querySelector('[data-threshold]')!.textContent = `${numbers.format(callNs / byteNs)} B`;
+      form.querySelector('[data-count]')!.textContent = String(ranges.length);
+      form.querySelector('[data-bytes]')!.textContent = `${numbers.format(bytes)} B`;
+      form.querySelector('[data-time]')!.textContent = `${numbers.format(estimatedNs)} ns`;
+      form.querySelector('[data-ranges]')!.textContent = ranges.length
+        ? ranges.map(({ start, end }) => `[${start}, ${end})`).join(' · ')
+        : '无需上传';
+    };
+
+    form.addEventListener('input', update);
+    form.querySelector('.lab-reset')!.addEventListener('click', () => {
+      form.reset();
+      update();
+    });
+    form.querySelector('fieldset')!.disabled = false;
+    update();
+  }
+</script>
+
+<style>
+  .upload-lab {
+    container-type: inline-size;
+    margin-block: 2.5rem;
+    padding: clamp(1rem, 4vw, 1.6rem);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    background: var(--surface);
+    color: var(--ink);
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+  .lab-title { margin: 0; font-size: 1.25rem; }
+  .lab-note { margin: 0.4rem 0 1.25rem; color: var(--muted); }
+  .lab-inputs { min-inline-size: 0; margin: 0; padding: 0; border: 0; }
+  .lab-legend { padding: 0; }
+  .lab-objects {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 0.32rem;
+    margin: 0.5rem 0 1.25rem;
+  }
+  .lab-object { position: relative; }
+  .lab-check { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .lab-id {
+    display: grid;
+    place-items: center;
+    min-height: 2.5rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--paper);
+    color: var(--muted);
+    font-family: var(--mono);
+  }
+  .lab-check:checked + .lab-id {
+    background: color-mix(in srgb, var(--accent) 13%, var(--paper));
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 700;
+    box-shadow: inset 0 -3px var(--accent);
+  }
+  .lab-check:focus-visible + .lab-id, .lab-reset:focus-visible, .lab-slider:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .lab-object:hover .lab-id { border-color: var(--accent); }
+  .lab-params, .lab-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem; }
+  .lab-param, .lab-controls { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.3rem; }
+  .lab-slider { width: 100%; margin: 0; min-height: 1.75rem; accent-color: var(--accent); cursor: pointer; }
+  .lab-value { color: var(--accent); font-family: var(--mono); }
+  .lab-controls { margin-top: 0.5rem; color: var(--muted); }
+  .lab-reset { border: 0; padding: 0.5rem 0; background: transparent; color: var(--accent); font: inherit; cursor: pointer; }
+  .lab-reset:hover { text-decoration: underline; }
+  .lab-results { margin-top: 0.7rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .lab-metrics { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; gap: 0.8rem; }
+  .lab-metrics dt { color: var(--muted); font-size: 0.82rem; }
+  .lab-metrics dd { margin: 0; font: 600 clamp(1rem, 3.4cqi, 1.35rem)/1.65 var(--mono); }
+  .lab-ranges { margin: 0.7rem 0 0; font-size: 0.85rem; color: var(--muted); }
+  .lab-ranges span { color: var(--ink); font-family: var(--mono); }
+  @container (max-width: 34rem) {
+    .lab-objects { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+    .lab-params { grid-template-columns: 1fr; gap: 0.7rem; }
+  }
+  @container (max-width: 23rem) {
+    .lab-metrics { grid-template-columns: 1fr; gap: 0.3rem; }
+    .lab-metrics div { display: flex; align-items: baseline; justify-content: space-between; }
+    .lab-ranges span { display: block; }
+  }
+</style>

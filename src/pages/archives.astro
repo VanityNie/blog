@@ -1,0 +1,63 @@
+---
+import Page from '../layouts/Page.astro'
+import Entries from '../components/Entries.astro'
+import { articles, day } from '../lib/journal'
+const posts = await articles()
+const topics = [...new Set(posts.flatMap(post => post.data.tags))]
+const years = [...new Set(posts.map(post => day(post.data.date).slice(0,4)))]
+---
+<Page title="文章归档">
+  <div class="page-head">
+    <p class="eyebrow">ARCHIVE</p>
+    <h1>文章归档</h1>
+    <div class="filters" aria-label="按标签筛选" role="group" hidden>
+      <button type="button" data-topic="" aria-pressed="true">全部</button>
+      {topics.map(topic => <button type="button" data-topic={topic} aria-pressed="false">{topic}</button>)}
+      <span aria-live="polite">{posts.length} 篇文章</span>
+    </div>
+  </div>
+  {years.map(year => (
+    <section data-year>
+      <h2>{year}</h2>
+      <Entries posts={posts.filter(post => day(post.data.date).startsWith(year))}/>
+    </section>
+  ))}
+</Page>
+<script>
+  const filters = document.querySelector<HTMLElement>('.filters')!
+  const buttons = filters.querySelectorAll<HTMLButtonElement>('[data-topic]')
+  function filter() {
+    const param = new URL(location.href).searchParams.get('tag')
+    const tag = Array.from(buttons).some(b => b.dataset.topic === param) ? param : ''
+    let count = 0
+    buttons.forEach(b => b.setAttribute('aria-pressed', String(b.dataset.topic === tag)))
+    document.querySelectorAll<HTMLElement>('[data-year]').forEach(year => {
+      const before = count
+      year.querySelectorAll<HTMLElement>('[data-entry]').forEach(entry => {
+        entry.hidden = !!tag && !JSON.parse(entry.dataset.tags!).includes(tag)
+        if (!entry.hidden) count++
+      })
+      year.hidden = count === before
+    })
+    filters.querySelector('span')!.textContent = count + ' 篇文章'
+  }
+  buttons.forEach(b => b.addEventListener('click', () => {
+    const next = new URL(location.href)
+    const tag = b.dataset.topic
+    if (tag) next.searchParams.set('tag', tag)
+    else next.searchParams.delete('tag')
+    history.pushState(null, '', next)
+    filter()
+  }))
+  addEventListener('popstate', filter)
+  filter()
+  filters.hidden = false
+</script>
+<style>
+  .filters:not([hidden]) { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-top: 28px; font-size: .9rem; }
+  button { padding: 6px 15px; border-radius: 30px; border: 1px solid var(--line); }
+  button:hover { border-color: var(--accent); }
+  button[aria-pressed=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .filters span { margin-left: auto; color: var(--muted); }
+  h2 { font: 1.4rem var(--mono); margin: 12px 0 17px; }
+</style>
