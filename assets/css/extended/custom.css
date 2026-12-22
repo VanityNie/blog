@@ -126,6 +126,7 @@ html[data-theme="dark"] #reading-progress .reading-progress-bar {
   position: absolute;
   top: 7px;
   left: 14px;
+  z-index: 2;
   font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   font-size: 11px;
   font-weight: 600;
@@ -365,6 +366,89 @@ html[data-theme="dark"] #reading-progress .reading-progress-bar {
 :root[data-theme="dark"] .callout-caution {
   --callout-color: #f85149;
   --callout-bg: rgba(248, 81, 73, 0.12);
+}
+
+/* ===== Mermaid 流程图（现代极简风格） ===== */
+.mermaid-wrap {
+  margin: 1.5rem 0;
+  padding: 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--theme);
+  background-image: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--secondary) 16%, transparent) 1px,
+    transparent 1px
+  );
+  background-size: 16px 16px;
+  overflow-x: auto;
+  text-align: center;
+}
+
+.mermaid-wrap pre.mermaid {
+  margin: 0;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.mermaid-wrap svg {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+/* 节点圆角与轻阴影 */
+.mermaid-wrap .node rect,
+.mermaid-wrap .node polygon {
+  rx: 8px;
+  ry: 8px;
+  stroke-width: 1.4px !important;
+  filter: drop-shadow(0 1px 2px rgba(15, 23, 42, 0.06));
+}
+
+:root[data-theme="dark"] .mermaid-wrap .node rect,
+:root[data-theme="dark"] .mermaid-wrap .node polygon {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.28));
+}
+
+.mermaid-wrap .node .nodeLabel {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+/* 连线与边标签胶囊 */
+.mermaid-wrap .flowchart-link {
+  stroke-width: 1.5px !important;
+}
+
+.mermaid-wrap .edgeLabel {
+  font-size: 12px !important;
+  font-weight: 500;
+  color: var(--secondary) !important;
+  background: transparent !important;
+}
+
+.mermaid-wrap .edgeLabel p,
+.mermaid-wrap .edgeLabel span {
+  background: var(--theme) !important;
+  color: var(--secondary) !important;
+  padding: 2px 7px !important;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  white-space: nowrap;
+}
+
+.mermaid-wrap .edgeLabel rect {
+  opacity: 0 !important;
+}
+
+/* 箭头柔和 */
+.mermaid-wrap .marker {
+  fill: #64748b !important;
+  stroke: #64748b !important;
 }
 
 /* ===== KaTeX 数学公式 ===== */

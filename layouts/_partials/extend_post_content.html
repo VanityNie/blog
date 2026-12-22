@@ -1,3 +1,107 @@
 {{- if or (.Store.Get "hasMath") (.Param "math") -}}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.22/dist/katex.min.css" crossorigin="anonymous">
 {{- end -}}
+{{- if or (.Store.Get "hasMermaid") (.Param "mermaid") -}}
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11.4.1/dist/mermaid.esm.min.mjs';
+
+  const nodes = Array.from(document.querySelectorAll('.mermaid'));
+  nodes.forEach((el) => {
+    el.dataset.source = el.textContent;
+  });
+
+  const isDark = () => document.documentElement.dataset.theme === 'dark';
+
+  function buildConfig(dark) {
+    return {
+      startOnLoad: false,
+      securityLevel: 'strict',
+      theme: 'base',
+      fontFamily:
+        'ui-sans-serif, system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif',
+      flowchart: {
+        curve: 'basis',
+        nodeSpacing: 36,
+        rankSpacing: 52,
+        padding: 14,
+        htmlLabels: true,
+        useMaxWidth: true,
+      },
+      themeVariables: dark
+        ? {
+            darkMode: true,
+            background: 'transparent',
+            fontSize: '14px',
+            primaryColor: '#1e2430',
+            primaryTextColor: '#e5e7eb',
+            primaryBorderColor: '#4b5568',
+            secondaryColor: '#172554',
+            secondaryTextColor: '#dbeafe',
+            secondaryBorderColor: '#3b82f6',
+            tertiaryColor: '#1f2937',
+            tertiaryTextColor: '#e5e7eb',
+            tertiaryBorderColor: '#4b5563',
+            lineColor: '#64748b',
+            textColor: '#e5e7eb',
+            edgeLabelBackground: '#1d1e20',
+            clusterBkg: '#161920',
+            clusterBorder: '#334155',
+            actorBkg: '#1e2430',
+            actorBorder: '#60a5fa',
+            actorTextColor: '#e5e7eb',
+            noteBkgColor: '#1e293b',
+            noteBorderColor: '#3b82f6',
+            noteTextColor: '#e2e8f0',
+          }
+        : {
+            darkMode: false,
+            background: 'transparent',
+            fontSize: '14px',
+            primaryColor: '#f8fafc',
+            primaryTextColor: '#0f172a',
+            primaryBorderColor: '#cbd5e1',
+            secondaryColor: '#eff6ff',
+            secondaryTextColor: '#1e3a8a',
+            secondaryBorderColor: '#2157e4',
+            tertiaryColor: '#f1f5f9',
+            tertiaryTextColor: '#0f172a',
+            tertiaryBorderColor: '#94a3b8',
+            lineColor: '#64748b',
+            textColor: '#334155',
+            edgeLabelBackground: '#ffffff',
+            clusterBkg: '#f8fafc',
+            clusterBorder: '#cbd5e1',
+            actorBkg: '#f8fafc',
+            actorBorder: '#2157e4',
+            actorTextColor: '#0f172a',
+            noteBkgColor: '#eff6ff',
+            noteBorderColor: '#2157e4',
+            noteTextColor: '#1e3a8a',
+          },
+    };
+  }
+
+  async function renderAll() {
+    mermaid.initialize(buildConfig(isDark()));
+    nodes.forEach((el) => {
+      el.removeAttribute('data-processed');
+      el.textContent = el.dataset.source;
+    });
+    await mermaid.run({ nodes });
+  }
+
+  renderAll();
+
+  let currentDark = isDark();
+  const observer = new MutationObserver(() => {
+    const nextDark = isDark();
+    if (nextDark === currentDark) return;
+    currentDark = nextDark;
+    renderAll();
+  });
+  observer.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ['data-theme'],
+  });
+</script>
+{{- end -}}
