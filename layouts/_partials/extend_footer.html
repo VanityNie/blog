@@ -1,0 +1,51 @@
+<script>
+  (function () {
+    // 1. 为代码块容器补充语言标签（供 CSS 角标显示）
+    document.querySelectorAll('.md-content .highlight').forEach(function (box) {
+      const code = box.querySelector('code[data-lang]');
+      if (!code) return;
+      const lang = (code.getAttribute('data-lang') || '').trim();
+      if (lang && lang !== 'fallback' && lang !== 'plaintext' && lang !== 'text') {
+        box.setAttribute('data-lang', lang);
+      }
+    });
+
+    // 2. 仅在文章页挂载顶栏阅读进度条
+    const article = document.querySelector('.post-single');
+    if (!article) return;
+
+    const wrap = document.createElement('div');
+    wrap.id = 'reading-progress';
+    wrap.setAttribute('aria-hidden', 'true');
+    const bar = document.createElement('div');
+    bar.className = 'reading-progress-bar';
+    wrap.appendChild(bar);
+    document.body.appendChild(wrap);
+
+    let ticking = false;
+    function update() {
+      const rect = article.getBoundingClientRect();
+      const total = article.offsetHeight - window.innerHeight;
+      let progress = 0;
+      if (total > 0) {
+        progress = (-rect.top) / total;
+      } else {
+        progress = rect.bottom <= window.innerHeight ? 1 : 0;
+      }
+      progress = Math.max(0, Math.min(1, progress));
+      bar.style.width = (progress * 100).toFixed(2) + '%';
+      ticking = false;
+    }
+
+    function onScroll() {
+      if (!ticking) {
+        ticking = true;
+        requestAnimationFrame(update);
+      }
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    update();
+  })();
+</script>

@@ -1,0 +1,12 @@
+{{- $opts := dict
+  "output" "htmlAndMathml"
+  "displayMode" (eq .Type "block")
+  "throwOnError" false
+-}}
+{{- $rendered := transform.ToMath .Inner $opts -}}
+{{- .Page.Store.Set "hasMath" true -}}
+{{- if eq .Type "block" -}}
+<div class="math-block">{{ $rendered }}</div>
+{{- else -}}
+<span class="math-inline">{{ $rendered }}</span>
+{{- end -}}

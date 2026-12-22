@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+  <style>
+    .mark { fill: #2157e4; }
+    .line { stroke: #2157e4; }
+    @media (prefers-color-scheme: dark) {
+      .mark { fill: #60a5fa; }
+      .line { stroke: #60a5fa; }
+    }
+  </style>
+  <path class="mark" d="M1 31 10 6h6l6 15 6-15h6l5 25h-7l-2.8-14.3L23.6 31h-4.8L13 16.7 8 31Z"/>
+  <path class="line" d="M2 36h35" stroke-width="2.5"/>
+</svg>

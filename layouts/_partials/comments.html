@@ -1,0 +1,51 @@
+{{- $giscus := site.Params.giscus -}}
+{{- if and $giscus $giscus.repo $giscus.repoId $giscus.categoryId -}}
+<section class="giscus-comments" aria-label="评论">
+  <div id="giscus-thread"></div>
+</section>
+<script>
+  (function () {
+    const container = document.getElementById('giscus-thread');
+    if (!container) return;
+
+    const getTheme = () =>
+      document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+
+    const script = document.createElement('script');
+    script.src = 'https://giscus.app/client.js';
+    script.setAttribute('data-repo', '{{ $giscus.repo }}');
+    script.setAttribute('data-repo-id', '{{ $giscus.repoId }}');
+    script.setAttribute('data-category', '{{ $giscus.category | default "Announcements" }}');
+    script.setAttribute('data-category-id', '{{ $giscus.categoryId }}');
+    script.setAttribute('data-mapping', '{{ $giscus.mapping | default "pathname" }}');
+    script.setAttribute('data-strict', '{{ $giscus.strict | default "0" }}');
+    script.setAttribute('data-reactions-enabled', '{{ $giscus.reactionsEnabled | default "1" }}');
+    script.setAttribute('data-emit-metadata', '{{ $giscus.emitMetadata | default "0" }}');
+    script.setAttribute('data-input-position', '{{ $giscus.inputPosition | default "bottom" }}');
+    script.setAttribute('data-theme', getTheme());
+    script.setAttribute('data-lang', '{{ $giscus.lang | default "zh-CN" }}');
+    script.crossOrigin = 'anonymous';
+    script.async = true;
+    container.appendChild(script);
+
+    const observer = new MutationObserver(() => {
+      const iframe = document.querySelector('iframe.giscus-frame');
+      if (!iframe || !iframe.contentWindow) return;
+      iframe.contentWindow.postMessage(
+        { giscus: { setConfig: { theme: getTheme() } } },
+        'https://giscus.app'
+      );
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme'],
+    });
+  })();
+</script>
+{{- else if and $giscus (not hugo.IsProduction) -}}
+<section class="giscus-comments" aria-label="评论">
+  <div class="giscus-placeholder">
+    评论区已接入 <strong>Giscus</strong>（基于 GitHub Discussions）。请在 <code>hugo.yaml</code> 的 <code>params.giscus</code> 中填入 <code>repoId</code> 与 <code>categoryId</code> 后自动启用；生产构建在未填写前会自动隐藏此提示。
+  </div>
+</section>
+{{- end -}}

@@ -1,0 +1,447 @@
+/* ===== 品牌色变量 ===== */
+:root {
+  --accent: #2157e4;
+  --accent-soft: rgba(33, 87, 228, 0.08);
+  --inline-code-bg: #f4f3f6;
+  --inline-code-fg: #c7254e;
+  --inline-code-border: #e5e2ea;
+  --code-surface: #1b1d21;
+  --code-border: #2a2e35;
+  --code-fg: #e8e8e6;
+  --table-head-bg: #f6f7f9;
+  --table-stripe: #fafbfc;
+  --strong-fg: #111827;
+}
+
+:root[data-theme="dark"] {
+  --accent: #60a5fa;
+  --accent-soft: rgba(96, 165, 250, 0.12);
+  --inline-code-bg: rgba(255, 117, 151, 0.13);
+  --inline-code-fg: #ff8fa3;
+  --inline-code-border: rgba(255, 143, 163, 0.24);
+  --code-surface: #15171b;
+  --code-border: #2c313a;
+  --code-fg: #e8e8e6;
+  --table-head-bg: rgba(255, 255, 255, 0.05);
+  --table-stripe: rgba(255, 255, 255, 0.025);
+  --strong-fg: #f3f4f6;
+}
+
+/* ===== 阅读进度条 ===== */
+#reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  z-index: 1000;
+  pointer-events: none;
+  background: transparent;
+}
+
+#reading-progress .reading-progress-bar {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #2157e4, #06b6d4);
+  transition: width 60ms linear;
+  will-change: width;
+}
+
+html[data-theme="dark"] #reading-progress .reading-progress-bar {
+  background: linear-gradient(90deg, #60a5fa, #22d3ee);
+}
+
+/* ===== 正文排版增强 ===== */
+.md-content {
+  line-height: 1.8;
+}
+
+.md-content h2 {
+  margin: 2.2rem 0 1.1rem;
+  padding-bottom: 0.32rem;
+  font-size: 1.55rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.md-content h3 {
+  margin: 1.6rem 0 0.85rem;
+  font-size: 1.25rem;
+}
+
+.md-content strong {
+  color: var(--strong-fg);
+  font-weight: 650;
+}
+
+.md-content a:not(.anchor) {
+  color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28rem;
+  transition: opacity 120ms ease;
+}
+
+.md-content a:not(.anchor):hover {
+  opacity: 0.78;
+}
+
+/* ===== 行内代码：高辨识度（参考 os.phil-opp.com） ===== */
+.post-content :not(pre) > code {
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace,
+    SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.86em;
+  line-height: 1.4;
+  color: var(--inline-code-fg);
+  background: var(--inline-code-bg);
+  border: 1px solid var(--inline-code-border);
+  border-radius: 4px;
+  padding: 0.12em 0.36em;
+  margin: 0 0.12em;
+  vertical-align: baseline;
+  word-break: break-word;
+}
+
+.post-content strong > code {
+  font-weight: 600;
+}
+
+.post-content a > code {
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 26%, transparent);
+}
+
+/* ===== 代码块：深底高对比语法高亮 ===== */
+.md-content .highlight:not(table) {
+  position: relative;
+  margin: 1.25rem 0 var(--content-gap);
+  background: var(--code-surface) !important;
+  border: 1px solid var(--code-border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  direction: ltr;
+}
+
+.md-content .highlight[data-lang]::before {
+  content: attr(data-lang);
+  position: absolute;
+  top: 7px;
+  left: 14px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8b949e;
+  user-select: none;
+  pointer-events: none;
+}
+
+.md-content .highlight[data-lang] pre code {
+  padding-top: 2rem;
+}
+
+.md-content pre code {
+  display: block;
+  margin: 0;
+  padding: 1rem 1.15rem;
+  font-family: "JetBrains Mono", "Fira Code", "Cascadia Code", ui-monospace,
+    SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--code-fg);
+  background: var(--code-surface) !important;
+  border-radius: 0;
+  overflow-x: auto;
+  word-break: normal;
+  white-space: pre;
+}
+
+.md-content .copy-code {
+  top: 6px;
+  right: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: #c9d1d9;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 5px;
+}
+
+.md-content .copy-code:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Chroma 语法高亮：清亮绿注释 / 亮蓝关键字 / 紫红字面量 / 暖黄字符串与函数 */
+.chroma {
+  color: var(--code-fg);
+  background-color: var(--code-surface) !important;
+}
+.chroma .hl {
+  display: flex;
+  background-color: rgba(255, 213, 79, 0.14);
+  box-shadow: inset 3px 0 0 #f59e0b;
+}
+.chroma .lnt,
+.chroma .ln {
+  color: #636d83;
+}
+/* 注释：清晰可读的森林绿 */
+.chroma .c,
+.chroma .ch,
+.chroma .cm,
+.chroma .c1,
+.chroma .cs,
+.chroma .cp,
+.chroma .cpf {
+  color: #6a9955;
+  font-style: italic;
+}
+/* 关键字 */
+.chroma .k,
+.chroma .kd,
+.chroma .kn,
+.chroma .kp,
+.chroma .kr {
+  color: #61afef;
+}
+.chroma .kc {
+  color: #d19a66;
+}
+.chroma .kt {
+  color: #56b6c2;
+}
+/* 注解 / 宏 / 属性 / 函数 */
+.chroma .nd {
+  color: #e5c07b;
+}
+.chroma .nf,
+.chroma .fm {
+  color: #f0d08a;
+}
+.chroma .na {
+  color: #79b8ff;
+}
+.chroma .nb,
+.chroma .bp {
+  color: #56b6c2;
+}
+.chroma .nc,
+.chroma .no,
+.chroma .ne,
+.chroma .nn {
+  color: #e5c07b;
+}
+.chroma .nt {
+  color: #c678dd;
+}
+/* 字符串 */
+.chroma .s,
+.chroma .sa,
+.chroma .sb,
+.chroma .sc,
+.chroma .s1,
+.chroma .s2,
+.chroma .sh,
+.chroma .si,
+.chroma .sx,
+.chroma .ss {
+  color: #98c379;
+}
+.chroma .sr {
+  color: #56b6c2;
+}
+/* 数字 */
+.chroma .m,
+.chroma .mb,
+.chroma .mf,
+.chroma .mh,
+.chroma .mi,
+.chroma .il,
+.chroma .mo {
+  color: #e06c9f;
+}
+/* 操作符 */
+.chroma .o,
+.chroma .ow {
+  color: #56b6c2;
+}
+/* Diff */
+.chroma .gd {
+  color: #f87171;
+  background-color: rgba(248, 113, 113, 0.14);
+}
+.chroma .gi {
+  color: #4ade80;
+  background-color: rgba(74, 222, 128, 0.14);
+}
+
+/* ===== 引用块（提示条视觉） ===== */
+.md-content blockquote {
+  margin: 1.25rem 0;
+  padding: 0.75rem 1.1rem;
+  background: var(--accent-soft);
+  border-inline-start: 4px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  color: var(--primary);
+}
+
+.md-content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+/* ===== GitHub 风格 Alert 提示框 ===== */
+.callout {
+  --callout-color: #2157e4;
+  --callout-bg: rgba(33, 87, 228, 0.06);
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.1rem;
+  border-inline-start: 4px solid var(--callout-color);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--callout-bg);
+}
+
+.callout-title {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin: 0 0 0.45rem !important;
+  font-size: 0.92rem;
+  font-weight: 650;
+  color: var(--callout-color);
+  line-height: 1.4;
+}
+
+.callout-icon {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.callout-content > :first-child {
+  margin-top: 0;
+}
+
+.callout-content > :last-child {
+  margin-bottom: 0;
+}
+
+.callout-note {
+  --callout-color: #0969da;
+  --callout-bg: rgba(9, 105, 218, 0.06);
+}
+.callout-tip {
+  --callout-color: #1a7f37;
+  --callout-bg: rgba(26, 127, 55, 0.06);
+}
+.callout-important {
+  --callout-color: #8250df;
+  --callout-bg: rgba(130, 80, 223, 0.06);
+}
+.callout-warning {
+  --callout-color: #9a6700;
+  --callout-bg: rgba(212, 167, 44, 0.1);
+}
+.callout-caution {
+  --callout-color: #cf222e;
+  --callout-bg: rgba(207, 34, 46, 0.06);
+}
+
+:root[data-theme="dark"] .callout-note {
+  --callout-color: #58a6ff;
+  --callout-bg: rgba(88, 166, 255, 0.1);
+}
+:root[data-theme="dark"] .callout-tip {
+  --callout-color: #3fb950;
+  --callout-bg: rgba(63, 185, 80, 0.1);
+}
+:root[data-theme="dark"] .callout-important {
+  --callout-color: #bc8cff;
+  --callout-bg: rgba(188, 140, 255, 0.1);
+}
+:root[data-theme="dark"] .callout-warning {
+  --callout-color: #e3b341;
+  --callout-bg: rgba(227, 179, 65, 0.12);
+}
+:root[data-theme="dark"] .callout-caution {
+  --callout-color: #f85149;
+  --callout-bg: rgba(248, 81, 73, 0.12);
+}
+
+/* ===== KaTeX 数学公式 ===== */
+.math-block {
+  margin: 1.25rem 0;
+  padding: 0.4rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  text-align: center;
+}
+
+.math-block .katex-display {
+  margin: 0;
+}
+
+.math-inline .katex,
+.math-block .katex {
+  font-size: 1.05em;
+}
+
+/* ===== 表格美化 ===== */
+.md-content table:not(.highlight table) {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.94rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: table;
+}
+
+@media (max-width: 640px) {
+  .md-content table:not(.highlight table) {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+.md-content table:not(.highlight table) thead {
+  background: var(--table-head-bg);
+}
+
+.md-content table:not(.highlight table) th {
+  font-weight: 600;
+  color: var(--strong-fg);
+  border-color: var(--border);
+}
+
+.md-content table:not(.highlight table) tbody tr:nth-child(even) {
+  background: var(--table-stripe);
+}
+
+.md-content table:not(.highlight table) td {
+  border-color: var(--border);
+}
+
+/* ===== 目录细节 ===== */
+details.toc {
+  background: var(--table-head-bg);
+}
+
+details.toc summary {
+  padding: 0.55rem 1.2rem;
+}
+
+/* ===== Giscus 评论容器 ===== */
+.giscus-comments {
+  margin-top: 2.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.giscus-placeholder {
+  padding: 1rem 1.25rem;
+  border: 1px dashed var(--border);
+  border-radius: 8px;
+  color: var(--secondary);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}

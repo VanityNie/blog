@@ -4,8 +4,92 @@ defaultContentLanguage: zh-cn
 hasCJKLanguage: true
 theme: PaperMod
 
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+
+pagination:
+  pagerSize: 10
+
+markup:
+  highlight:
+    noClasses: false
+  goldmark:
+    extensions:
+      passthrough:
+        enable: true
+        delimiters:
+          block:
+            - ['$$', '$$']
+            - ['\[', '\]']
+          inline:
+            - ['$', '$']
+            - ['\(', '\)']
+
+menu:
+  main:
+    - name: 归档
+      url: archives/
+      weight: 10
+    - name: 标签
+      url: tags/
+      weight: 20
+    - name: 搜索
+      url: search/
+      weight: 30
+    - name: 关于
+      url: about/
+      weight: 40
+
 params:
+  env: production
+  author: Ming
   description: &bio 我是一名图形引擎开发者，关注实时渲染、GPU 架构和图形 API。
+  DateFormat: "2006-01-02"
+  ShowReadingTime: true
+  ShowWordCount: true
+  ShowToc: true
+  TocOpen: false
+  ShowCodeCopyButtons: true
+  ShowBreadCrumbs: true
+  ShowPostNavLinks: true
+  ShowRssButtonInSectionTermList: true
+  comments: false
+
   homeInfoParams:
     Title: Ming
     Content: *bio
+
+  socialIcons:
+    - name: github
+      url: "https://github.com/VanityNie"
+    - name: rss
+      url: "/blog/index.xml"
+
+  fuseOpts:
+    isCaseSensitive: false
+    shouldSort: true
+    location: 0
+    distance: 1000
+    threshold: 0.4
+    minMatchCharLength: 1
+    ignoreLocation: true
+    keys:
+      - title
+      - permalink
+      - summary
+      - content
+
+  giscus:
+    repo: "VanityNie/blog"
+    repoId: ""
+    category: "Announcements"
+    categoryId: ""
+    mapping: "pathname"
+    strict: "0"
+    reactionsEnabled: "1"
+    emitMetadata: "0"
+    inputPosition: "bottom"
+    lang: "zh-CN"
