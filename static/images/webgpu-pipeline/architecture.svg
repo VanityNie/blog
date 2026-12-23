@@ -1,0 +1,407 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1600" width="1200" height="1600">
+  <defs>
+    <style>
+      .bg { fill: #0B0D10; }
+      .panel-bg { fill: #11151B; stroke: #27303D; stroke-width: 1.2; }
+      .sub-bg { fill: #161C24; stroke: #2D3748; stroke-width: 1; }
+      .title-main { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 40px; font-weight: 700; fill: #76B900; letter-spacing: -0.5px; }
+      .title-sub { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 22px; font-weight: 400; fill: #E2E8F0; }
+      .section-hdr { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 16px; font-weight: 700; fill: #E2E8F0; }
+      .bar-title { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 14.5px; font-weight: 700; fill: #090C10; }
+      .bar-title-light { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 14px; font-weight: 700; fill: #F8FAFC; }
+      .bar-sub { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; font-weight: 600; fill: #0F172A; }
+      .bar-sub-light { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11px; fill: #CBD5E1; }
+      .box-hdr { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #090C10; }
+      .box-hdr-light { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 12.5px; font-weight: 700; fill: #F8FAFC; }
+      .box-item { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 600; fill: #0F172A; }
+      .box-item-light { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 12px; font-weight: 500; fill: #E2E8F0; }
+      .code-sm { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11.5px; fill: #E2E8F0; }
+      .code-dark { font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11.5px; font-weight: 700; fill: #0B0D10; }
+      .bullet { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 12px; fill: #CBD5E1; }
+      .footer { font-family: 'Segoe UI', 'Inter', system-ui, sans-serif; font-size: 11px; font-weight: 600; fill: #64748B; letter-spacing: 1.5px; }
+      .arrow { stroke: #94A3B8; stroke-width: 1.8; fill: none; }
+      .arrow-green { stroke: #76B900; stroke-width: 2.2; fill: none; }
+      .arrow-amber { stroke: #F59E0B; stroke-width: 1.8; fill: none; }
+      .arrow-teal { stroke: #2DD4BF; stroke-width: 1.8; fill: none; }
+    </style>
+
+    <marker id="ah-gray" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="ah-green" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#76B900"/>
+    </marker>
+    <marker id="ah-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#F59E0B"/>
+    </marker>
+    <marker id="ah-teal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#2DD4BF"/>
+    </marker>
+
+    <linearGradient id="g-mint" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4ADE80"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <linearGradient id="g-teal" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="g-amber" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+    <linearGradient id="g-lime" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#76B900"/>
+      <stop offset="100%" stop-color="#84CC16"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect class="bg" x="0" y="0" width="1200" height="1600"/>
+
+  <!-- Subtle architectural grid dots -->
+  <g opacity="0.06" stroke="#94A3B8" stroke-width="0.6">
+    <line x1="0" y1="120" x2="1200" y2="120"/>
+    <line x1="0" y1="1225" x2="1200" y2="1225"/>
+  </g>
+
+  <!-- ==================== HEADER ==================== -->
+  <text x="40" y="64" class="title-main">Cocos WebGPUPipeline</text>
+  <text x="40" y="96" class="title-sub">Frame Logical Architecture · Single-Frame Dataflow &amp; Resource Scheduling</text>
+  <rect x="40" y="114" width="1120" height="2.5" fill="#76B900" rx="1"/>
+
+  <!-- ==================== LEFT MAIN COLUMN (x=40..726, w=686) ==================== -->
+
+  <!-- Entry Pill -->
+  <rect x="40" y="138" width="686" height="44" rx="6" fill="#E2E8F0"/>
+  <text x="383" y="165" text-anchor="middle" class="code-dark" style="font-size:15px;">WebGPUPipeline.render(cameras)</text>
+  <line x1="383" y1="182" x2="383" y2="202" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Stage 1: Build -->
+  <rect x="40" y="206" width="686" height="58" rx="6" fill="url(#g-mint)"/>
+  <text x="383" y="230" text-anchor="middle" class="bar-title">1. Build: RenderGraph + ResourceGraph + LayoutGraphData</text>
+  <text x="383" y="250" text-anchor="middle" class="bar-sub">beginFrame() / beginSetup() · framePool reset · MANAGED / PERSISTENT / EXTERNAL · zero GPU calls</text>
+  <line x1="383" y1="264" x2="383" y2="284" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Stage 2: Liveness -->
+  <rect x="40" y="288" width="686" height="58" rx="6" fill="url(#g-teal)"/>
+  <text x="383" y="312" text-anchor="middle" class="bar-title">2. Liveness: plan.analyzeLiveness() — Static Backward Pruning</text>
+  <text x="383" y="332" text-anchor="middle" class="bar-sub">Reverse scan from Swapchain / Persistent / External writes · propagate _needed · cull dead subtrees</text>
+  <line x1="383" y1="346" x2="383" y2="366" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Two-Stage Split Crossbar -->
+  <rect x="40" y="370" width="686" height="36" rx="5" fill="#334155" stroke="#64748B" stroke-width="1"/>
+  <text x="383" y="393" text-anchor="middle" class="bar-title-light" style="font-size:13.5px;">3. Culling &amp; Access Collection — Two-Stage Split (Before Pass Merge)</text>
+
+  <!-- 4 Fan-out Arrows into Stage 3 -->
+  <line x1="120" y1="406" x2="120" y2="432" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="295" y1="406" x2="295" y2="432" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="471" y1="406" x2="471" y2="432" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="646" y1="406" x2="646" y2="432" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Stage 3: 4 Parallel Columns (Culling & Access Collection) -->
+  <!-- Col 1: SceneCulling -->
+  <rect x="40" y="436" width="160" height="154" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="40" y="436" width="160" height="34" rx="6" fill="#38BDF8"/>
+  <rect x="40" y="460" width="160" height="10" fill="#38BDF8"/>
+  <text x="120" y="458" text-anchor="middle" class="box-hdr">SceneCulling</text>
+  <rect x="52" y="482" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="120" y="500" text-anchor="middle" class="box-item-light">Opaque &amp; Blend</text>
+  <text x="120" y="516" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">Frustum Cull</text>
+  <rect x="52" y="534" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="120" y="552" text-anchor="middle" class="box-item-light">Instancing</text>
+  <text x="120" y="568" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">Particle Batches</text>
+
+  <!-- Col 2: LightResource -->
+  <rect x="215" y="436" width="160" height="154" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="215" y="436" width="160" height="34" rx="6" fill="#38BDF8"/>
+  <rect x="215" y="460" width="160" height="10" fill="#38BDF8"/>
+  <text x="295" y="458" text-anchor="middle" class="box-hdr">LightResource</text>
+  <rect x="227" y="482" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="295" y="500" text-anchor="middle" class="box-item-light">Light Bounds</text>
+  <text x="295" y="516" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">buildLights()</text>
+  <rect x="227" y="534" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="295" y="552" text-anchor="middle" class="box-item-light">Light Buffer</text>
+  <text x="295" y="568" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">Update Local DS</text>
+
+  <!-- Col 3: _collectAccesses -->
+  <rect x="391" y="436" width="160" height="154" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="391" y="436" width="160" height="34" rx="6" fill="#38BDF8"/>
+  <rect x="391" y="460" width="160" height="10" fill="#38BDF8"/>
+  <text x="471" y="458" text-anchor="middle" class="box-hdr">_collectAccesses()</text>
+  <rect x="403" y="482" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="471" y="500" text-anchor="middle" class="box-item-light">Scope Override</text>
+  <text x="471" y="516" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">setBuffer / setTexture</text>
+  <rect x="403" y="534" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="471" y="552" text-anchor="middle" class="box-item-light">Visible IA &amp; Indirect</text>
+  <text x="471" y="568" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">Set 0 &amp; Set 1 Scopes</text>
+
+  <!-- Col 4: ResourceKeys -->
+  <rect x="566" y="436" width="160" height="154" rx="6" fill="#0F172A" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="566" y="436" width="160" height="34" rx="6" fill="#38BDF8"/>
+  <rect x="566" y="460" width="160" height="10" fill="#38BDF8"/>
+  <text x="646" y="458" text-anchor="middle" class="box-hdr">ResourceKeys</text>
+  <rect x="578" y="482" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="646" y="500" text-anchor="middle" class="box-item-light">Graph Internal</text>
+  <text x="646" y="516" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">Root ID &gt;= 0</text>
+  <rect x="578" y="534" width="136" height="42" rx="4" fill="#1E293B" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="646" y="552" text-anchor="middle" class="box-item-light">Physical External</text>
+  <text x="646" y="568" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">Key = -1 - uid</text>
+
+  <!-- 4 Arrows into Stage 4 -->
+  <line x1="120" y1="590" x2="120" y2="616" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="295" y1="590" x2="295" y2="616" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="471" y1="590" x2="471" y2="616" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="646" y1="590" x2="646" y2="616" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Stage 4: Forward Schedule Compilation -->
+  <rect x="40" y="620" width="686" height="62" rx="6" fill="url(#g-amber)"/>
+  <text x="383" y="645" text-anchor="middle" class="bar-title">4. Schedule: plan.compileSchedule() — Single Source of Truth</text>
+  <text x="383" y="667" text-anchor="middle" class="bar-sub" style="font-size:10.5px;">access.validate() · Merge RasterPass (NEED_BEGIN / END) · [resFirstUse, resLastUse] &amp; resUsedFlags</text>
+
+  <!-- 4 Fan-out Arrows into Stage 5 -->
+  <line x1="120" y1="682" x2="120" y2="708" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="295" y1="682" x2="295" y2="708" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="471" y1="682" x2="471" y2="708" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="646" y1="682" x2="646" y2="708" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Stage 5: 4 Parallel Columns (Materialize & Upload) -->
+  <!-- Col 1: _syncResources -->
+  <rect x="40" y="712" width="160" height="122" rx="6" fill="#151326" stroke="#A78BFA" stroke-width="1.4"/>
+  <rect x="40" y="712" width="160" height="34" rx="6" fill="#A78BFA"/>
+  <rect x="40" y="736" width="160" height="10" fill="#A78BFA"/>
+  <text x="120" y="734" text-anchor="middle" class="box-hdr">_syncResources()</text>
+  <rect x="52" y="758" width="136" height="62" rx="4" fill="#F59E0B"/>
+  <text x="120" y="782" text-anchor="middle" class="box-item">ResourceTable</text>
+  <text x="120" y="800" text-anchor="middle" class="bar-sub" style="font-size:10px;">Pool Alias &amp; Import</text>
+
+  <!-- Col 2: _prepareTargets -->
+  <rect x="215" y="712" width="160" height="122" rx="6" fill="#151326" stroke="#A78BFA" stroke-width="1.4"/>
+  <rect x="215" y="712" width="160" height="34" rx="6" fill="#A78BFA"/>
+  <rect x="215" y="736" width="160" height="10" fill="#A78BFA"/>
+  <text x="295" y="734" text-anchor="middle" class="box-hdr">_prepareTargets()</text>
+  <rect x="227" y="758" width="136" height="62" rx="4" fill="#F59E0B"/>
+  <text x="295" y="782" text-anchor="middle" class="box-item">RenderPassDesc</text>
+  <text x="295" y="800" text-anchor="middle" class="bar-sub" style="font-size:10px;">storeOp: 'discard'</text>
+
+  <!-- Col 3: PassBindingTable -->
+  <rect x="391" y="712" width="160" height="122" rx="6" fill="#151326" stroke="#A78BFA" stroke-width="1.4"/>
+  <rect x="391" y="712" width="160" height="34" rx="6" fill="#A78BFA"/>
+  <rect x="391" y="736" width="160" height="10" fill="#A78BFA"/>
+  <text x="471" y="734" text-anchor="middle" class="box-hdr">PassBindingTable</text>
+  <rect x="403" y="758" width="136" height="62" rx="4" fill="#F59E0B"/>
+  <text x="471" y="782" text-anchor="middle" class="box-item">Set 0/1 BindGroup</text>
+  <text x="471" y="800" text-anchor="middle" class="bar-sub" style="font-size:10px;">Per-Slot Write Sinks</text>
+
+  <!-- Col 4: Uniform Uploads -->
+  <rect x="566" y="712" width="160" height="122" rx="6" fill="#151326" stroke="#A78BFA" stroke-width="1.4"/>
+  <rect x="566" y="712" width="160" height="34" rx="6" fill="#A78BFA"/>
+  <rect x="566" y="736" width="160" height="10" fill="#A78BFA"/>
+  <text x="646" y="734" text-anchor="middle" class="box-hdr">Uniform Uploads</text>
+  <rect x="578" y="758" width="136" height="62" rx="4" fill="#F59E0B"/>
+  <text x="646" y="782" text-anchor="middle" class="box-item">LocalUniformPool</text>
+  <text x="646" y="800" text-anchor="middle" class="bar-sub" style="font-size:10px;">queue.writeBuffer()</text>
+
+  <!-- 4 Arrows into Read-Only Boundary -->
+  <line x1="120" y1="834" x2="120" y2="862" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="295" y1="834" x2="295" y2="862" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="471" y1="834" x2="471" y2="862" class="arrow" marker-end="url(#ah-gray)"/>
+  <line x1="646" y1="834" x2="646" y2="862" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Read-Only Boundary Bar -->
+  <rect x="40" y="866" width="686" height="44" rx="6" fill="url(#g-lime)"/>
+  <text x="383" y="893" text-anchor="middle" class="bar-title">5. Read-Only Boundary — Zero queue.writeBuffer() Inside GPUCommandEncoder</text>
+
+  <!-- Arrow to GPUCommandEncoder -->
+  <line x1="118" y1="910" x2="118" y2="938" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Stage 6 Row 1: GPUCommandEncoder -> Passes -->
+  <rect x="40" y="942" width="156" height="64" rx="6" fill="#65A30D"/>
+  <text x="118" y="970" text-anchor="middle" class="box-hdr">GPUCommandEncoder</text>
+  <text x="118" y="989" text-anchor="middle" class="bar-sub" style="font-size:10.5px;">_encode(rg, encoder)</text>
+
+  <line x1="196" y1="974" x2="218" y2="974" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <rect x="222" y="936" width="504" height="76" rx="8" fill="#121A14" stroke="#65A30D" stroke-width="1.3"/>
+  <!-- 4 Encode Blocks inside -->
+  <rect x="232" y="948" width="114" height="52" rx="5" fill="#F59E0B"/>
+  <text x="289" y="971" text-anchor="middle" class="code-dark" style="font-size:10.5px;">_encodeMigrations</text>
+  <text x="289" y="988" text-anchor="middle" class="bar-sub" style="font-size:9.5px;">peekPending()</text>
+
+  <rect x="354" y="948" width="126" height="52" rx="5" fill="#76B900"/>
+  <text x="417" y="971" text-anchor="middle" class="code-dark" style="font-size:10.5px;">RenderPassEncoder</text>
+  <text x="417" y="988" text-anchor="middle" class="bar-sub" style="font-size:9.5px;">DrawRecorder</text>
+
+  <rect x="488" y="948" width="128" height="52" rx="5" fill="#76B900"/>
+  <text x="552" y="971" text-anchor="middle" class="code-dark" style="font-size:10.5px;">ComputePassEncoder</text>
+  <text x="552" y="988" text-anchor="middle" class="bar-sub" style="font-size:9.5px;">dispatchWorkgroups</text>
+
+  <rect x="624" y="948" width="92" height="52" rx="5" fill="#E2E8F0"/>
+  <text x="670" y="971" text-anchor="middle" class="code-dark" style="font-size:10.5px;">Copy / Move</text>
+  <text x="670" y="988" text-anchor="middle" class="bar-sub" style="font-size:9.5px;">Resolve</text>
+
+  <!-- Connector from Encode Box down to Submit -->
+  <path d="M 670 1012 L 670 1030 L 118 1030 L 118 1054" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Stage 6 Row 2: Submit -> Consume -> Sweep -->
+  <rect x="40" y="1058" width="198" height="58" rx="6" fill="#65A30D"/>
+  <text x="139" y="1084" text-anchor="middle" class="box-hdr">device.queue.submit()</text>
+  <text x="139" y="1102" text-anchor="middle" class="bar-sub" style="font-size:10.5px;">[encoder.finish()]</text>
+
+  <line x1="238" y1="1087" x2="266" y2="1087" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <rect x="270" y="1058" width="224" height="58" rx="6" fill="#F59E0B"/>
+  <text x="382" y="1084" text-anchor="middle" class="box-hdr" style="font-size:11.5px;">consumePendingMigrations()</text>
+  <text x="382" y="1102" text-anchor="middle" class="bar-sub" style="font-size:10.5px;">Destroy old GPU mem after submit</text>
+
+  <line x1="494" y1="1087" x2="522" y2="1087" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <rect x="526" y="1058" width="200" height="58" rx="6" fill="#CBD5E1"/>
+  <text x="626" y="1084" text-anchor="middle" class="box-hdr">endFrameSweep()</text>
+  <text x="626" y="1102" text-anchor="middle" class="bar-sub" style="font-size:10.5px;">Hysteresis · endFrame()</text>
+
+  <!-- ==================== VERTICAL DATAFLOW SPINE (x=748) ==================== -->
+  <line x1="748" y1="145" x2="748" y2="1110" class="arrow-green" marker-end="url(#ah-green)"/>
+  <rect x="735" y="545" width="26" height="122" rx="4" fill="#0B0D10"/>
+  <text x="748" y="606" text-anchor="middle" transform="rotate(90 748 606)" style="font-family:'Segoe UI',sans-serif; font-size:14px; font-weight:700; fill:#76B900; letter-spacing:2px;">DATAFLOW</text>
+
+  <!-- ==================== RIGHT COLUMN (x=774..1160, w=386) ==================== -->
+
+  <!-- Panel 1: Unified Access & Usage Scope -->
+  <rect x="774" y="138" width="386" height="432" rx="8" class="panel-bg"/>
+  <rect x="774" y="138" width="386" height="40" rx="8" fill="#132A2E" stroke="#2DD4BF" stroke-width="1"/>
+  <rect x="774" y="168" width="386" height="10" fill="#132A2E"/>
+  <text x="794" y="164" class="section-hdr" style="fill:#5EEAD4;">Unified Access &amp; Usage Scope</text>
+
+  <!-- Two key source boxes -->
+  <rect x="794" y="196" width="164" height="56" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+  <text x="876" y="220" text-anchor="middle" class="box-item-light">Graph Resource</text>
+  <text x="876" y="239" text-anchor="middle" class="bar-sub-light">(Root ID &gt;= 0)</text>
+
+  <rect x="976" y="196" width="164" height="56" rx="6" fill="#1E293B" stroke="#475569" stroke-width="1.2"/>
+  <text x="1058" y="220" text-anchor="middle" class="box-item-light">External gfx.Buffer</text>
+  <text x="1058" y="239" text-anchor="middle" class="bar-sub-light">(Key = -1 - uid)</text>
+
+  <!-- Merge arrows -->
+  <path d="M 876 252 L 876 274 L 967 274 L 967 294" class="arrow-teal" marker-end="url(#ah-teal)"/>
+  <path d="M 1058 252 L 1058 274 L 967 274" class="arrow-teal"/>
+
+  <!-- WebGPUPassAccess box -->
+  <rect x="822" y="298" width="290" height="58" rx="6" fill="url(#g-teal)"/>
+  <text x="967" y="323" text-anchor="middle" class="box-hdr" style="font-size:13.5px;">WebGPUPassAccess</text>
+  <text x="967" y="343" text-anchor="middle" class="bar-sub">_reads / _writes / _attachments</text>
+
+  <!-- Split arrows -->
+  <path d="M 967 356 L 967 378 L 876 378 L 876 398" class="arrow" marker-end="url(#ah-gray)"/>
+  <path d="M 967 378 L 1058 378 L 1058 398" class="arrow" marker-end="url(#ah-gray)"/>
+
+  <!-- Buffer & Texture rule boxes -->
+  <rect x="794" y="402" width="164" height="92" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.2"/>
+  <text x="876" y="426" text-anchor="middle" class="box-hdr-light">GPUBuffer</text>
+  <text x="876" y="448" text-anchor="middle" class="bullet" style="font-size:11.5px;">Whole-Buffer</text>
+  <text x="876" y="466" text-anchor="middle" class="bullet" style="font-size:11.5px;">Hazard Check</text>
+  <text x="876" y="484" text-anchor="middle" class="bar-sub-light" style="font-size:10px;">RW vs RO/VTX/IND</text>
+
+  <rect x="976" y="402" width="164" height="92" rx="6" fill="#1E293B" stroke="#64748B" stroke-width="1.2"/>
+  <text x="1058" y="426" text-anchor="middle" class="box-hdr-light">GPUTexture</text>
+  <text x="1058" y="448" text-anchor="middle" class="bullet" style="font-size:11.5px;">Subresource Check</text>
+  <text x="1058" y="466" text-anchor="middle" class="bullet" style="font-size:11.5px;">(mip, layer, plane)</text>
+  <text x="1058" y="484" text-anchor="middle" class="bar-sub-light" style="font-size:10px; fill:#4ADE80;">Disjoint = Legal</text>
+
+  <!-- Safety Lock Note -->
+  <rect x="794" y="508" width="346" height="44" rx="5" fill="#17202A" stroke="#334155" stroke-width="1"/>
+  <text x="967" y="527" text-anchor="middle" class="code-sm" style="font-size:11px; fill:#5EEAD4;">_keys.validateBuffers()</text>
+  <text x="967" y="544" text-anchor="middle" class="bullet" style="font-size:10.5px;">Re-verifies external GPUBuffer identity after pass.update()</text>
+
+  <!-- Panel 2: GPU-Driven Path -->
+  <rect x="774" y="592" width="386" height="300" rx="8" class="panel-bg"/>
+  <rect x="774" y="592" width="386" height="40" rx="8" fill="#2A1F10" stroke="#F59E0B" stroke-width="1"/>
+  <rect x="774" y="622" width="386" height="10" fill="#2A1F10"/>
+  <text x="794" y="618" class="section-hdr" style="fill:#FBBF24;">GPU-Driven Path (Compute → Raster)</text>
+
+  <!-- Row 1: PlantInput -> ComputePass -->
+  <rect x="794" y="652" width="144" height="54" rx="6" fill="#241E16" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="866" y="675" text-anchor="middle" class="box-hdr-light">PlantInput</text>
+  <text x="866" y="694" text-anchor="middle" class="bar-sub-light">(RO Storage)</text>
+
+  <line x1="938" y1="679" x2="974" y2="679" class="arrow-amber" marker-end="url(#ah-amber)"/>
+
+  <rect x="978" y="652" width="162" height="54" rx="6" fill="#241E16" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="1059" y="675" text-anchor="middle" class="box-hdr-light">ComputePass</text>
+  <text x="1059" y="694" text-anchor="middle" class="bar-sub-light">(Frustum / Hi-Z Cull)</text>
+
+  <line x1="1059" y1="706" x2="1059" y2="736" class="arrow-amber" marker-end="url(#ah-amber)"/>
+
+  <!-- Row 2: PlantOutput + DrawCommand -->
+  <rect x="794" y="740" width="346" height="54" rx="6" fill="#1E293B" stroke="#94A3B8" stroke-width="1.2"/>
+  <text x="967" y="763" text-anchor="middle" class="box-hdr-light">PlantOutput + DrawCommand</text>
+  <text x="967" y="782" text-anchor="middle" class="bar-sub-light">addExternalBuffer() · EXTERNAL Residency</text>
+
+  <line x1="967" y1="794" x2="967" y2="820" class="arrow-amber" marker-end="url(#ah-amber)"/>
+
+  <!-- Row 3: RasterPass -->
+  <rect x="814" y="824" width="306" height="52" rx="6" fill="#241E16" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="967" y="847" text-anchor="middle" class="box-hdr-light">RasterPass (Shadow &amp; Color)</text>
+  <text x="967" y="866" text-anchor="middle" class="bar-sub-light">IA.vertexBuffers[1] + drawIndexedIndirect</text>
+
+  <!-- Panel 3: Core Pipeline Invariants -->
+  <rect x="774" y="914" width="386" height="202" rx="8" class="panel-bg"/>
+  <rect x="774" y="914" width="386" height="38" rx="8" fill="#162312" stroke="#76B900" stroke-width="1"/>
+  <rect x="774" y="942" width="386" height="10" fill="#162312"/>
+  <text x="794" y="939" class="section-hdr" style="fill:#A3E635;">Core Pipeline Invariants</text>
+
+  <text x="794" y="978" class="bullet">• Merge &amp; lifetime computed once in compileSchedule()</text>
+  <text x="794" y="1008" class="bullet">• All writeBuffer() calls finish before CommandEncoder</text>
+  <text x="794" y="1038" class="bullet">• Unbound writable slots get per-slot write sinks</text>
+  <text x="794" y="1068" class="bullet">• Persistent migrations destroy old mem after submit()</text>
+  <text x="794" y="1098" class="bullet">• Missing vertex attrs bind shared stride-0 zero slot</text>
+
+  <!-- ==================== BOTTOM STRIP: SUBSYSTEMS (y=1160..1536) ==================== -->
+  <text x="40" y="1192" style="font-family:'Segoe UI',sans-serif; font-size:21px; font-weight:700; fill:#76B900;">Resource Pools &amp; Execution Subsystems</text>
+  <line x1="40" y1="1206" x2="1160" y2="1206" stroke="#27303D" stroke-width="1.2"/>
+
+  <!-- Card 1: Transient Pool -->
+  <rect x="40" y="1226" width="356" height="284" rx="8" fill="#0F1824" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="40" y="1226" width="356" height="44" rx="8" fill="#122B3E"/>
+  <rect x="40" y="1258" width="356" height="12" fill="#122B3E"/>
+  <text x="60" y="1255" class="section-hdr" style="fill:#38BDF8;">Transient Pool (MANAGED)</text>
+
+  <text x="60" y="1302" class="bullet">• Interval aliasing by [resFirstUse, resLastUse]</text>
+  <text x="60" y="1334" class="bullet">• Non-overlapping passes reuse same GPU mem</text>
+  <text x="60" y="1366" class="bullet">• Cold pool sweep only when age &gt; protectFrames</text>
+  <text x="60" y="1398" class="bullet">• Default maxPoolBytes = Infinity (no thrash)</text>
+  <text x="60" y="1430" class="bullet">• onResourceEvict(uid) invalidates BindGroups</text>
+  <rect x="60" y="1456" width="316" height="34" rx="5" fill="#172636" stroke="#38BDF8" stroke-width="0.8"/>
+  <text x="218" y="1478" text-anchor="middle" class="code-sm" style="fill:#7DD3FC;">WebGPUResourceTable.acquireTransient*</text>
+
+  <!-- Card 2: Persistent Migration -->
+  <rect x="422" y="1226" width="356" height="284" rx="8" fill="#1D160D" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="422" y="1226" width="356" height="44" rx="8" fill="#33230F"/>
+  <rect x="422" y="1258" width="356" height="12" fill="#33230F"/>
+  <text x="442" y="1255" class="section-hdr" style="fill:#FBBF24;">Persistent Migration (PERSISTENT)</text>
+
+  <text x="442" y="1302" class="bullet">• Preserves cross-frame data (e.g. prev depth)</text>
+  <text x="442" y="1334" class="bullet">• Resize or usage change unions old | new usage</text>
+  <text x="442" y="1366" class="bullet">• Queues copy min(oldSize, newSize) in table</text>
+  <text x="442" y="1398" class="bullet">• _encodeMigrations() records copyBufferToBuffer</text>
+  <text x="442" y="1430" class="bullet">• Destroys old GPU mem ONLY after submit()</text>
+  <rect x="442" y="1456" width="316" height="34" rx="5" fill="#2E2010" stroke="#F59E0B" stroke-width="0.8"/>
+  <text x="600" y="1478" text-anchor="middle" class="code-sm" style="fill:#FCD34D;">peekPendingMigrations → submit → consume</text>
+
+  <!-- Card 3: DrawRecorder & PipelineCache -->
+  <rect x="804" y="1226" width="356" height="284" rx="8" fill="#161224" stroke="#A78BFA" stroke-width="1.5"/>
+  <rect x="804" y="1226" width="356" height="44" rx="8" fill="#261C42"/>
+  <rect x="804" y="1258" width="356" height="12" fill="#261C42"/>
+  <text x="824" y="1255" class="section-hdr" style="fill:#C4B5FD;">DrawRecorder &amp; PipelineCache</text>
+
+  <text x="824" y="1302" class="bullet">• Binds Set 0 (Pass) / Set 1 (Phase) / Set 2 / Set 3</text>
+  <text x="824" y="1334" class="bullet">• Caches GPURenderPipeline by targetSignature</text>
+  <text x="824" y="1366" class="bullet">• Missing vertex attrs → stride-0 zero default slot</text>
+  <text x="824" y="1398" class="bullet">• Native drawIndirect &amp; drawIndexedIndirect</text>
+  <text x="824" y="1430" class="bullet">• Requests optional indirect-first-instance feature</text>
+  <rect x="824" y="1456" width="316" height="34" rx="5" fill="#211838" stroke="#A78BFA" stroke-width="0.8"/>
+  <text x="982" y="1478" text-anchor="middle" class="code-sm" style="fill:#DDD6FE;">WebGPUDrawRecorder + WebGPUPipelineCache</text>
+
+  <!-- ==================== FOOTER ==================== -->
+  <text x="600" y="1562" text-anchor="middle" class="footer">COCOS ENGINE · WEBGPU CUSTOM RENDER PIPELINE · FRAME LOGICAL ARCHITECTURE</text>
+</svg>

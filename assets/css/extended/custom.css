@@ -469,6 +469,21 @@ html[data-theme="dark"] #reading-progress .reading-progress-bar {
   font-size: 1.05em;
 }
 
+/* ===== 图片与矢量图框体 ===== */
+.md-content img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin: 1.5rem auto;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+}
+
+:root[data-theme="dark"] .md-content img {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32);
+}
+
 /* ===== 表格美化 ===== */
 .md-content table:not(.highlight table) {
   width: 100%;
@@ -503,6 +518,10 @@ html[data-theme="dark"] #reading-progress .reading-progress-bar {
 
 .md-content table:not(.highlight table) td {
   border-color: var(--border);
+}
+
+.md-content table:not(.highlight table) td:first-child code {
+  white-space: nowrap;
 }
 
 /* ===== 目录细节 ===== */
